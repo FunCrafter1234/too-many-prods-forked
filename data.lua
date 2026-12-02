@@ -1,3 +1,5 @@
+local util = require("util")
+
 ---Has a list of all formatted entries added by add_entry(), and is processed and extended to data
 ---@type {name: string, science: [string,int][], prereqs: string[], icon: string, effects: data.ChangeRecipeProductivityModifier, formula: string}[]
 local tech_entries = {}
@@ -82,27 +84,27 @@ end
 
 add_entry{
     name = "iron-plate",
-    icon = "__too-many-prods__/graphics/iron-plate.png",
+    icon = "__too-many-prods-forked__/graphics/iron-plate.png",
     recipes = {"iron-plate","casting-iron"}
 }
 add_entry{
     name = "iron-stick",
-    icon = "__too-many-prods__/graphics/iron-stick.png",
+    icon = "__too-many-prods-forked__/graphics/iron-stick.png",
     recipes = {"iron-stick","casting-iron-stick"}
 }
 add_entry{
     name = "iron-gear-wheel",
-    icon = "__too-many-prods__/graphics/iron-gear.png",
+    icon = "__too-many-prods-forked__/graphics/iron-gear.png",
     recipes = {"iron-gear-wheel","casting-iron-gear-wheel"}
 }
 add_entry{
     name = "copper-plate",
-    icon = "__too-many-prods__/graphics/copper-plate.png",
+    icon = "__too-many-prods-forked__/graphics/copper-plate.png",
     recipes = {"copper-plate","casting-copper"}
 }
 add_entry{
     name = "copper-cable",
-    icon = "__too-many-prods__/graphics/copper-wire.png",
+    icon = "__too-many-prods-forked__/graphics/copper-wire.png",
     recipes = {"copper-cable","casting-copper-cable"},
     prereqs = {"electronics"}
 }
@@ -223,7 +225,7 @@ add_entry{
 }
 add_entry{
     name = "sulfuric-acid",
-    icon = "__too-many-prods__/graphics/sulfuric-acid.png",
+    icon = "__too-many-prods-forked__/graphics/sulfuric-acid.png",
     recipes = {"sulfuric-acid"},
     prereqs = {"sulfur-processing"},
     custom = "fluid-name."
@@ -238,20 +240,20 @@ add_entry{
 }
 add_entry{
     name = "oil-processing",
-    icon = "__too-many-prods__/graphics/advanced-oil-processing.png",
+    icon = "__too-many-prods-forked__/graphics/advanced-oil-processing.png",
     recipes = {"basic-oil-processing","advanced-oil-processing"},
     prereqs = {"advanced-oil-processing"},
     custom = "too-many-prods."
 }
 add_entry{
     name = "solid-fuel",
-    icon = "__too-many-prods__/graphics/solid-fuel.png",
+    icon = "__too-many-prods-forked__/graphics/solid-fuel.png",
     recipes = {"solid-fuel-from-heavy-oil", "solid-fuel-from-light-oil", "solid-fuel-from-petroleum-gas","solid-fuel-from-ammonia"},
     prereqs = {"advanced-oil-processing"}
 }
 add_entry{
     name = "oil-cracking",
-    icon = "__too-many-prods__/graphics/oil-cracking.png",
+    icon = "__too-many-prods-forked__/graphics/oil-cracking.png",
     recipes = {"heavy-oil-cracking", "light-oil-cracking"},
     prereqs = {"advanced-oil-processing"},
     custom = "too-many-prods."
@@ -264,7 +266,7 @@ add_entry{
 }
 add_entry{
     name = "uranium-fuel-cell",
-    icon = "__too-many-prods__/graphics/nuclear-fuel-cell.png",
+    icon = "__too-many-prods-forked__/graphics/nuclear-fuel-cell.png",
     recipes = {"uranium-fuel-cell"},
     prereqs = {"nuclear-power"}
 }
@@ -292,7 +294,7 @@ add_entry{
 }
 add_entry{
     name = "steam",
-    icon = "__too-many-prods__/graphics/acid-neutralisation.png",
+    icon = "__too-many-prods-forked__/graphics/acid-neutralisation.png",
     science = {{"space-science-pack",1}},
     recipes = {"acid-neutralisation"},
     prereqs = {"calcite-processing"},
@@ -300,21 +302,21 @@ add_entry{
 }
 add_entry{
     name = "superconductor",
-    icon = "__too-many-prods__/graphics/superconductor.png",
+    icon = "__too-many-prods-forked__/graphics/superconductor.png",
     science = {{"space-science-pack",1}},
     recipes = {"superconductor"},
     prereqs = {"electromagnetic-plant"}
 }
 add_entry{
     name = "supercapacitor",
-    icon = "__too-many-prods__/graphics/supercapacitor.png",
+    icon = "__too-many-prods-forked__/graphics/supercapacitor.png",
     science = {{"space-science-pack",1}},
     recipes = {"supercapacitor"},
     prereqs = {"electromagnetic-plant"}
 }
 add_entry{
     name = "electrolyte",
-    icon = "__too-many-prods__/graphics/electrolyte.png",
+    icon = "__too-many-prods-forked__/graphics/electrolyte.png",
     science = {{"space-science-pack",1}},
     recipes = {"electrolyte"},
     prereqs = {"electromagnetic-plant"},
@@ -330,7 +332,7 @@ add_entry{
 }
 add_entry{
     name = "water",
-    icon = "__too-many-prods__/graphics/steam-condensation.png",
+    icon = "__too-many-prods-forked__/graphics/steam-condensation.png",
     science = {{"space-science-pack",1}},
     recipes = {"steam-condensation","ice-melting"},
     prereqs = {"space-platform-thruster"},
@@ -354,7 +356,7 @@ add_entry{
 }
 add_entry{
     name = "carbon",
-    icon = "__too-many-prods__/graphics/carbon.png",
+    icon = "__too-many-prods-forked__/graphics/carbon.png",
     science = {{"space-science-pack",1},{"metallurgic-science-pack",1},{"agricultural-science-pack",1}},
     recipes = {"carbon","burnt-spoilage"},
     prereqs = {"tungsten-carbide","biochamber"}
@@ -373,17 +375,19 @@ add_entry{
     recipes = {"tungsten-plate"},
     prereqs = {"tungsten-steel"}
 }
+local molten_iron_recipe = data.raw.recipe["iron-ore-melting"] and "iron-ore-melting" or "molten-iron"
+local molten_copper_recipe = data.raw.recipe["copper-ore-melting"] and "copper-ore-melting" or "molten-copper"
 add_entry{
     name = "molten-iron-and-copper",
-    icon = "__too-many-prods__/graphics/molten-iron.png",
+    icon = "__too-many-prods-forked__/graphics/molten-iron.png",
     science = {{"space-science-pack",1},{"metallurgic-science-pack",1}},
-    recipes = {"molten-iron-from-lava","molten-copper-from-lava","molten-iron","molten-copper"},
+    recipes = {"molten-iron-from-lava","molten-copper-from-lava",molten_iron_recipe,molten_copper_recipe},
     prereqs = {"foundry"},
     custom = "too-many-prods."
 }
 add_entry{
     name = "nutrients",
-    icon = "__too-many-prods__/graphics/nutrients.png",
+    icon = "__too-many-prods-forked__/graphics/nutrients.png",
     science = {{"space-science-pack",1},{"agricultural-science-pack",1}},
     recipes = {"nutrients-from-yumako-mash","nutrients-from-bioflux","nutrients-from-biter-egg","nutrients-from-fish","nutrients-from-spoilage"}
 }
@@ -410,28 +414,29 @@ add_entry{
 }
 add_entry{
     name = "biter-egg",
-    icon = "__too-many-prods__/graphics/biter-egg.png",
+    icon = "__too-many-prods-forked__/graphics/biter-egg.png",
     science = {{"space-science-pack",1},{"agricultural-science-pack",1}},
     recipes = {"biter-egg"},
     prereqs = {"captivity"}
 }
 add_entry{
     name = "pentapod-egg",
-    icon = "__too-many-prods__/graphics/pentapod-egg.png",
+    icon = "__too-many-prods-forked__/graphics/pentapod-egg.png",
     science = {{"space-science-pack",1},{"agricultural-science-pack",1}},
     recipes = {"pentapod-egg"},
     prereqs = {"biochamber"}
 }
+local coal_prereq = data.raw.technology["bioflux-processing"] and "bioflux-processing" or "rocket-turret"
 add_entry{
     name = "coal",
-    icon = "__too-many-prods__/graphics/coal-synthesis.png",
+    icon = "__too-many-prods-forked__/graphics/coal-synthesis.png",
     science = {{"space-science-pack",1},{"agricultural-science-pack",1}},
     recipes = {"coal-synthesis"},
-    prereqs = {"rocket-turret"}
+    prereqs = {coal_prereq}
 }
 add_entry{
     name = "fluoroketone-hot",
-    icon = "__too-many-prods__/graphics/fluoroketone-hot.png",
+    icon = "__too-many-prods-forked__/graphics/fluoroketone-hot.png",
     science = {{"space-science-pack",1},{"agricultural-science-pack",1},{"metallurgic-science-pack",1},{"electromagnetic-science-pack",1},{"cryogenic-science-pack",1}},
     recipes = {"fluoroketone"},
     prereqs = {"cryogenic-plant"},
@@ -453,14 +458,14 @@ add_entry{
 }
 add_entry{
     name = "fusion-power-cell",
-    icon = "__too-many-prods__/graphics/fusion-power-cell.png",
+    icon = "__too-many-prods-forked__/graphics/fusion-power-cell.png",
     science = {{"space-science-pack",1},{"agricultural-science-pack",1},{"metallurgic-science-pack",1},{"electromagnetic-science-pack",1},{"cryogenic-science-pack",1}},
     recipes = {"fusion-power-cell"},
     prereqs = {"fusion-reactor"}
 }
 add_entry{
     name = "nuclear-fuel",
-    icon = "__too-many-prods__/graphics/nuclear-fuel.png",
+    icon = "__too-many-prods-forked__/graphics/nuclear-fuel.png",
     science = {{"space-science-pack",1}},
     recipes = {"nuclear-fuel"},
     prereqs = {"kovarex-enrichment-process"}

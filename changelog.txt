@@ -1,4 +1,16 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.1.0
+Date: 2026-12-02
+  Info:
+    - Forked from "Too Many Prod Techs" (too-many-prods) by ArchEzekiel and updated for Factorio 2.1.
+  Changes:
+    - Updated mod compatibility and dependencies to Factorio 2.1 and Space Age 2.1.
+    - Renamed internal mod ID to too-many-prods-forked and marked original too-many-prods as incompatible.
+    - Removed unnecessary quality_required flag so the mod works in Factorio 2.1 Space Age games without Quality enabled.
+    - Updated coal productivity technology prerequisite from rocket-turret to bioflux-processing to match Factorio 2.1.7+.
+  Bugfixes:
+    - Updated molten iron and copper productivity technology to use the renamed iron-ore-melting and copper-ore-melting recipes in Factorio 2.1.7+ (with fallback for earlier 2.1 builds).
+---------------------------------------------------------------------------------------------------
 Version: 1.0.1
 Date: 10/17/2024
   Features:
